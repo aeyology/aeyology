@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<article>
+  <div class="eyebrow">{{ page.category | default: "Journal" }} / Field notes</div>
+  <h1>{{ page.title }}</h1>
+  {% if page.description %}<p class="dek">{{ page.description }}</p>{% endif %}
+  <div class="meta">
+    {{ page.date | date: "%-d %B %Y" }}
+    {% if page.author %} · {{ page.author }}{% endif %}
+  </div>
+  {% if page.image %}<p><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" style="width:100%;height:auto"></p>{% endif %}
+  <div class="body-copy">{{ content }}</div>
+</article>
