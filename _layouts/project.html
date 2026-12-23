@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article>
+  <div class="eyebrow">{{ page.category | default: "Selected project" }} / Project archive</div>
+  <h1>{{ page.title }}</h1>
+  {% if page.description %}<p class="dek">{{ page.description }}</p>{% endif %}
+  <div class="meta">
+    {% if page.client %}{{ page.client }}{% endif %}
+    {% if page.year %} · {{ page.year }}{% endif %}
+    {% if page.role %} · {{ page.role }}{% endif %}
+  </div>
+  {% if page.image %}<p><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" style="width:100%;height:auto"></p>{% endif %}
+  <div class="body-copy">{{ content }}</div>
+</article>
