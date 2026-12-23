@@ -1,0 +1,48 @@
+
+title: "AEYOLOGY"
+description: "A personal creative archive — work, projects, experiments and everything in between."
+url: "https://aeyology.my"
+baseurl: ""
+
+# Website settings
+author: "Aeyology"
+email: "hello@aeyology.my"
+timezone: "Asia/Kuala_Lumpur"
+lang: "en"
+
+# Build settings
+markdown: kramdown
+permalink: /journal/:title/
+
+# Collections
+collections:
+  experience:
+    output: true
+    permalink: /experience/:name/
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: experience
+    values:
+      layout: experience
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+
+# Exclude unnecessary files
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
