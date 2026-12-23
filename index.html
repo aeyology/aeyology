@@ -54,9 +54,22 @@ footer{padding:95px 5vw 28px;background:#101010}.footer-title{font-size:clamp(62
 <article class="content-card"><img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1000&q=85" alt="Video production placeholder"><div class="meta"><span>VIDEO ARCHIVE</span><span>SHORT + LONG FORM</span></div><h3>Watch the work</h3><p>A curated selection of videos from TikTok and YouTube, gathered in one place.</p></article>
 </div></section>
 <section class="content blog" id="journal"><div class="section-label">06 — Notes from the in-between</div><h2 class="heading">The <em>journal.</em></h2><div class="blog-grid">
-<article class="post"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1000&q=85" alt="Creative workspace placeholder"><div class="meta"><span>FIELD NOTES / 001</span><span>ARTICLE PREVIEW</span></div><h3>Making things just to see what happens.</h3><p>Experiments, process notes and the occasional happy accident. A closer look at the thinking behind the work.</p><a href="#contact">READ THE STORY ↗</a></article>
-<article class="post"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85" alt="Personal experience placeholder"><div class="meta"><span>PERSONAL / 002</span><span>ARTICLE PREVIEW</span></div><h3>Things I learn outside the job description.</h3><p>Stories from gigs, people, places and everything that doesn't fit neatly on a CV.</p><a href="#contact">READ THE STORY ↗</a></article>
-</div></section>
+{% assign journal_posts = site.posts | sort: "date" | reverse %}
+{% if journal_posts.size > 0 %}
+  {% for post in journal_posts limit: 2 %}
+  <article class="post">
+    {% if post.image %}<a href="{{ post.url | relative_url }}"><img src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title | escape }}"></a>{% endif %}
+    <div class="meta"><span>{{ post.categories.first | default: "FIELD NOTES" | upcase }}</span><span>{{ post.date | date: "%-d %b %Y" }}</span></div>
+    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+    <p>{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 180 }}</p>
+    <a href="{{ post.url | relative_url }}">READ THE STORY ↗</a>
+  </article>
+  {% endfor %}
+{% else %}
+  <article class="post"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1000&q=85" alt="Creative workspace placeholder"><div class="meta"><span>FIELD NOTES / 001</span><span>ARTICLE PREVIEW</span></div><h3>Making things just to see what happens.</h3><p>Experiments, process notes and the occasional happy accident. A closer look at the thinking behind the work.</p><span class="meta">FIRST ARTICLE COMING SOON</span></article>
+  <article class="post"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85" alt="Personal experience placeholder"><div class="meta"><span>PERSONAL / 002</span><span>ARTICLE PREVIEW</span></div><h3>Things I learn outside the job description.</h3><p>Stories from gigs, people, places and everything that doesn't fit neatly on a CV.</p><span class="meta">FIRST ARTICLE COMING SOON</span></article>
+{% endif %}
+</div><a class="viewall" href="{{ '/journal/' | relative_url }}">VISIT THE JOURNAL ARCHIVE ↗</a></section>
 </main>
 <footer id="contact"><div class="section-label">07 — Open to possibilities</div><h2 class="footer-title">Let's make<br><em>something</em><br>happen.</h2><div class="footer-bottom"><span>AEYOLOGY · AN ONGOING ARCHIVE · © 2026</span><div class="social"><a href="#">TIKTOK ↗</a><a href="#">YOUTUBE ↗</a><a href="mailto:hello@aeyology.my">EMAIL ↗</a></div><span>BUILT WITH CURIOSITY ✳</span></div></footer>
 <script>
