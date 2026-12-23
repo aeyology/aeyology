@@ -1,0 +1,35 @@
+---
+layout: default
+title: Journal
+description: Notes, experiments, stories and things from the in-between.
+permalink: /journal/
+---
+<div class="eyebrow">Aeyology / Journal archive</div>
+<h1>The journal.</h1>
+<p class="dek">Notes, experiments, stories and things from the in-between.</p>
+{% assign journal_posts = site.posts | sort: "date" | reverse %}
+{% if journal_posts.size > 0 %}
+  <div class="journal-list">
+    {% for post in journal_posts %}
+      <article class="journal-entry">
+        {% if post.image %}<a href="{{ post.url | relative_url }}"><img src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title | escape }}"></a>{% endif %}
+        <div class="eyebrow">{{ post.categories.first | default: "Field notes" }} · {{ post.date | date: "%-d %B %Y" }}</div>
+        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        {% if post.description %}<p>{{ post.description }}</p>{% else %}<p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 220 }}</p>{% endif %}
+        <a class="read-link" href="{{ post.url | relative_url }}">READ THE STORY ↗</a>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="empty-note">The journal is being assembled. New notes will appear here soon.</p>
+{% endif %}
+<style>
+.journal-list{display:grid;grid-template-columns:1fr 1fr;gap:42px 26px;margin-top:55px}
+.journal-entry{border-top:1px solid var(--line);padding-top:16px}
+.journal-entry img{width:100%;height:clamp(190px,27vw,330px);object-fit:cover;display:block;filter:grayscale(.55);margin-bottom:22px}
+.journal-entry h2{font:clamp(28px,4vw,48px)/.95 Georgia,serif;letter-spacing:-.05em;margin:16px 0}
+.journal-entry p{font:13px/1.7 monospace;color:#bbb;max-width:480px}
+.journal-entry .read-link{display:inline-block;margin-top:12px;font:10px monospace;border-bottom:1px solid var(--red);padding-bottom:6px}
+.empty-note{margin-top:45px;font:14px/1.8 monospace;color:#bbb}
+@media(max-width:640px){.journal-list{grid-template-columns:1fr}}
+</style>
