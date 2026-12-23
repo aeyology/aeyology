@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<article>
+  <div class="eyebrow">Experience / Archive</div>
+  <h1>{{ page.title }}</h1>
+  {% if page.role %}<p class="dek">{{ page.role }}{% if page.organisation %} · {{ page.organisation }}{% endif %}</p>{% endif %}
+  <div class="meta">
+    {% if page.start_date %}{{ page.start_date }}{% endif %}
+    {% if page.end_date %} — {{ page.end_date }}{% elsif page.start_date %} — Present{% endif %}
+    {% if page.location %} · {{ page.location }}{% endif %}
+  </div>
+  <div class="body-copy">{{ content }}</div>
+</article>
