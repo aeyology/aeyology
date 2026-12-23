@@ -1,20 +1,17 @@
-
 title: "AEYOLOGY"
 description: "A personal creative archive — work, projects, experiments and everything in between."
 url: "https://aeyology.my"
 baseurl: ""
 
-# Website settings
 author: "Aeyology"
 email: "hello@aeyology.my"
 timezone: "Asia/Kuala_Lumpur"
 lang: "en"
 
-# Build settings
 markdown: kramdown
 permalink: /journal/:title/
 
-# Collections
+# Content collections. Items belong in the underscore-prefixed folders.
 collections:
   experience:
     output: true
@@ -23,7 +20,6 @@ collections:
     output: true
     permalink: /projects/:name/
 
-# Defaults
 defaults:
   - scope:
       path: ""
@@ -41,7 +37,6 @@ defaults:
     values:
       layout: project
 
-# Exclude unnecessary files
 exclude:
   - README.md
   - Gemfile
