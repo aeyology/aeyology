@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <style>
+    :root{color-scheme:dark;--bg:#111;--paper:#f4f1eb;--red:#b21e3b;--purple:#7650a8;--lime:#dfff55;--line:rgba(255,255,255,.2)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--paper);font-family:Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}a:hover{color:var(--lime)}
+    .site-head{padding:20px 5vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+    .logo{font-size:26px;font-weight:950;letter-spacing:-.09em}.logo i{color:var(--red);font-style:normal}
+    nav{display:flex;gap:22px;font:10px monospace;text-transform:uppercase;letter-spacing:.12em}
+    main{max-width:920px;margin:0 auto;padding:10vh 6vw 14vh;min-height:70vh}
+    .eyebrow{font:11px monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+    h1{font-size:clamp(48px,10vw,112px);line-height:.88;letter-spacing:-.09em;text-transform:uppercase;margin:24px 0}
+    .dek{font:italic clamp(20px,3vw,30px)/1.35 Georgia,serif;color:#c7b5df;max-width:680px}
+    .meta{font:11px monospace;color:#aaa;margin:24px 0 50px}
+    .body-copy{font:17px/1.8 Georgia,serif;max-width:700px}.body-copy h2,.body-copy h3{font-family:Arial,sans-serif;letter-spacing:-.05em;line-height:1.05;margin-top:2em}
+    .body-copy a{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}
+    .body-copy img{max-width:100%;height:auto}
+    .site-foot{padding:24px 5vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font:10px monospace;color:#aaa}
+    @media(max-width:640px){.site-head{align-items:flex-start;gap:20px;flex-direction:column}nav{flex-wrap:wrap}.site-foot{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="site-head">
+    <a class="logo" href="{{ '/' | relative_url }}">AEYOLOGY<i>.</i></a>
+    <nav aria-label="Main navigation">
+      <a href="{{ '/#work' | relative_url }}">Portfolio</a>
+      <a href="{{ '/#cv' | relative_url }}">Experience</a>
+      <a href="{{ '/#kind' | relative_url }}">Kind of Morbid</a>
+      <a href="{{ '/journal/' | relative_url }}">Journal</a>
+    </nav>
+  </header>
+  <main>{{ content }}</main>
+  <footer class="site-foot">
+    <span>AEYOLOGY · AN ONGOING ARCHIVE · © {{ site.time | date: '%Y' }}</span>
+    <a href="mailto:{{ site.email }}">GET IN TOUCH ↗</a>
+  </footer>
+</body>
+</html>
